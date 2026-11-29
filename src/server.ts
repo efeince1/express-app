@@ -1,10 +1,10 @@
+// Load env variables before anything else
+import './common/env'
+
 import app from './app'
 import * as os from 'os'
 import logger from './common/logger'
 import mongodb from './services/db'
-
-// to use env variables
-import './common/env'
 
 const PORT = process.env.PORT
 

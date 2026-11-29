@@ -59,3 +59,9 @@ GET {{baseUrl}}/v1/user
 
 ### v2 has no GET → 404
 GET {{baseUrl}}/v2/users
+
+### Broken JSON → should be 400 JSON
+POST {{baseUrl}}/v1/users
+Content-Type: application/json
+
+{ "username": "efeince",

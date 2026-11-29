@@ -1,12 +1,13 @@
+// Load env variables before anything else
+import './common/env'
+
 import express, { Application, Request, Response } from 'express'
 import cors from 'cors'
 import helmet from 'helmet'
 import compression from 'compression'
 import { v1Routes, v2Routes } from './common/routes'
 import unknownEndpoint from './middlewares/unknownEndpoint'
-
-// to use env variables
-import './common/env'
+import errorHandler from './middlewares/errorHandler'
 
 const app: Application = express()
 
@@ -34,5 +35,8 @@ app.use('/v2', v2Routes)
 
 // Handle unknown endpoints
 app.use('*', unknownEndpoint)
+
+// Handle errors (must be the last middleware)
+app.use(errorHandler)
 
 export default app
