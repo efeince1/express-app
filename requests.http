@@ -30,11 +30,17 @@ Content-Type: application/json
 
 { "username": 123, "email": true }
 
-### v2: create user
+### v1: extra fields are ignored (createdAt can't be faked)
+POST {{baseUrl}}/v1/users
+Content-Type: application/json
+
+{ "username": "efeince", "email": "efe@test.com", "isAdmin": true, "createdAt": "1999-01-01T00:00:00.000Z" }
+
+### v2: create user (trimmed, email lowercased, Turkish letters allowed)
 POST {{baseUrl}}/v2/users
 Content-Type: application/json
 
-{ "name": "Efe", "surname": "İnce", "email": "efe@test.com" }
+{ "name": "  Efe  ", "surname": "İnce", "email": "  EFE@Test.com " }
 
 ### v2: invalid → 400 (digits in name, missing surname)
 POST {{baseUrl}}/v2/users
