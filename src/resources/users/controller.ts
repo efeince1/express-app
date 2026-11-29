@@ -10,10 +10,19 @@ const getAll = async (req: Request, res: Response, next: NextFunction) => {
   }
 }
 
-const createUser = async (req: Request, res: Response, next: NextFunction) => {
+// TODO (step 4): validate username + email and return createdAt
+const createUserV1 = async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const { name } = req.body
-    res.status(201).json({ name: name.toUpperCase() })
+    res.status(501).json({ error: 'POST /v1/users is not implemented yet' })
+  } catch (error) {
+    next(error)
+  }
+}
+
+// TODO (step 4): validate name + surname + email and return createdAt
+const createUserV2 = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    res.status(501).json({ error: 'POST /v2/users is not implemented yet' })
   } catch (error) {
     next(error)
   }
@@ -21,5 +30,6 @@ const createUser = async (req: Request, res: Response, next: NextFunction) => {
 
 export default {
   getAll,
-  createUser,
+  createUserV1,
+  createUserV2,
 }

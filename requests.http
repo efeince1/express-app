@@ -1,0 +1,25 @@
+@baseUrl = http://localhost:8000
+
+### Health check
+GET {{baseUrl}}/ping
+
+### v1: list users
+GET {{baseUrl}}/v1/users
+
+### v1: create user
+POST {{baseUrl}}/v1/users
+Content-Type: application/json
+
+{ "username": "efeince", "email": "efe@test.com" }
+
+### v2: create user
+POST {{baseUrl}}/v2/users
+Content-Type: application/json
+
+{ "name": "Efe", "surname": "İnce", "email": "efe@test.com" }
+
+### Old singular route → 404
+GET {{baseUrl}}/v1/user
+
+### v2 has no GET → 404
+GET {{baseUrl}}/v2/users
