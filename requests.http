@@ -1,0 +1,67 @@
+@baseUrl = http://localhost:8000
+
+### Health check
+GET {{baseUrl}}/ping
+
+### v1: list users
+GET {{baseUrl}}/v1/users
+
+### v1: create user
+POST {{baseUrl}}/v1/users
+Content-Type: application/json
+
+{ "username": "efeince", "email": "efe@test.com" }
+
+### v1: invalid → 400 (username too short, bad email)
+POST {{baseUrl}}/v1/users
+Content-Type: application/json
+
+{ "username": "ef", "email": "not-an-email" }
+
+### v1: missing fields → 400
+POST {{baseUrl}}/v1/users
+Content-Type: application/json
+
+{}
+
+### v1: wrong types → 400
+POST {{baseUrl}}/v1/users
+Content-Type: application/json
+
+{ "username": 123, "email": true }
+
+### v1: extra fields are ignored (createdAt can't be faked)
+POST {{baseUrl}}/v1/users
+Content-Type: application/json
+
+{ "username": "efeince", "email": "efe@test.com", "isAdmin": true, "createdAt": "1999-01-01T00:00:00.000Z" }
+
+### v2: create user (trimmed, email lowercased, Turkish letters allowed)
+POST {{baseUrl}}/v2/users
+Content-Type: application/json
+
+{ "name": "  Efe  ", "surname": "İnce", "email": "  EFE@Test.com " }
+
+### v2: invalid → 400 (digits in name, missing surname)
+POST {{baseUrl}}/v2/users
+Content-Type: application/json
+
+{ "name": "Efe2", "email": "efe@test.com" }
+
+### v2: body is not an object → 400
+POST {{baseUrl}}/v2/users
+Content-Type: application/json
+
+["not", "an", "object"]
+
+### Old singular route → 404
+GET {{baseUrl}}/v1/user
+
+### v2 has no GET → 404
+GET {{baseUrl}}/v2/users
+
+### Broken JSON → should be 400 JSON
+POST {{baseUrl}}/v1/users
+Content-Type: application/json
+
+{ "username": "efeince",

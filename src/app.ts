@@ -1,12 +1,13 @@
+// Load env variables before anything else
+import './common/env'
+
 import express, { Application, Request, Response } from 'express'
 import cors from 'cors'
 import helmet from 'helmet'
 import compression from 'compression'
-import routes from './common/routes'
+import { v1Routes, v2Routes } from './common/routes'
 import unknownEndpoint from './middlewares/unknownEndpoint'
-
-// to use env variables
-import './common/env'
+import errorHandler from './middlewares/errorHandler'
 
 const app: Application = express()
 
@@ -28,9 +29,14 @@ app.get('/ping', (req: Request, res: Response) => {
   res.status(200).send('pong')
 })
 
-app.use('/v1/', routes)
+// API versions
+app.use('/v1', v1Routes)
+app.use('/v2', v2Routes)
 
 // Handle unknown endpoints
 app.use('*', unknownEndpoint)
+
+// Handle errors (must be the last middleware)
+app.use(errorHandler)
 
 export default app
